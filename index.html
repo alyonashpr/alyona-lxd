@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Алена Хилал-Шпиро — Методист / LXD</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1a1a1a;
+      --secondary: #333;
+      --accent: #FF4D00;
+      --light: #fff;
+      --white: #fff;
+      --gray: #777;
+      --light-gray: #f5f5f5;
+      --border: #eaeaea;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      color: var(--primary);
+      background: var(--white);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 100px;
+    }
+
+    header {
+      padding: 80px 20px 60px;
+      text-align: center;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    header p {
+      font-size: 1.25rem;
+      color: var(--gray);
+      margin-bottom: 2rem;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .nav-btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: transparent;
+      border: 1px solid var(--border);
+    }
+
+    .nav-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .section {
+      margin: 5rem 0;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .creative-heading {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--primary);
+      position: relative;
+      display: inline-block;
+    }
+
+    .creative-heading:after {
+      content: '';
+      position: absolute;
+      bottom: -0.5rem;
+      left: 0;
+      width: 4rem;
+      height: 3px;
+      background: var(--accent);
+    }
+
+    /* Контакты */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .contact-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      border-color: var(--accent);
+    }
+
+    .contact-icon {
+      font-size: 1.5rem;
+    }
+
+    .contact-text {
+      font-size: 1rem;
+      color: var(--secondary);
+      text-decoration: none;
+    }
+
+    /* Навыки */
+    .skills-container {
+      margin-top: 2rem;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-item {
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+    }
+
+    .skill-item:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Scope работы */
+    .scope-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .scope-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .scope-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      border-color: var(--accent);
+    }
+
+    .scope-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .scope-card ul {
+      list-style: none;
+    }
+
+    .scope-card li {
+      margin-bottom: 0.5rem;
+      position: relative;
+      padding-left: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .scope-card li:before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* Проекты */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .project-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      aspect-ratio: 2/1;
+      border: 1px solid var(--border);
+    }
+
+    .project-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .project-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem;
+      background: linear-gradient(transparent, rgba(240, 97, 178, 1));
+      color: var(--white);
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+
+    .project-card:hover .project-content {
+      transform: translateY(0);
+    }
+
+    .project-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .project-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card p {
+      font-size: 0.9rem;
+      opacity: 1;
+    }
+
+    .projects-more {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .more-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .more-link:hover {
+      gap: 1rem;
+    }
+
+    /* Опыт работы */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 2rem auto 0;
+    }
+
+    .timeline:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: var(--border);
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2rem;
+      display: flex;
+    }
+
+    .timeline-item:nth-child(odd) {
+      flex-direction: row-reverse;
+    }
+
+    .timeline-date {
+      width: 120px;
+      padding: 0.5rem;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      text-align: center;
+      font-weight: 600;
+      position: relative;
+      z-index: 1;
+      align-self: center;
+    }
+
+    .timeline-content {
+      width: calc(50% - 20px);
+      padding: 1.5rem;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    .timeline-position {
+      font-size: 0.9rem;
+      color: var(--gray);
+      margin-bottom: 1rem;
+    }
+
+    .timeline-content ul {
+      list-style: none;
+    }
+
+    .timeline-content li {
+      margin-bottom: 0.5rem;
+      position: relative;
+      padding-left: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .timeline-content li:before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* Образование */
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .education-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .education-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    }
+
+    .education-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .education-degree {
+      font-size: 0.95rem;
+      color: var(--gray);
+      margin-bottom: 0.5rem;
+    }
+
+    .education-year {
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Отзывы */
+    .reviews-container {
+      margin-top: 2rem;
+      padding-bottom: 1rem;
+    }
+
+    .reviews-scroll {
+      display: flex;
+      gap: 1.5rem;
+      padding-bottom: 1rem;
+    }
+
+    .review-card {
+      min-width: 300px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .review-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      border-color: var(--accent);
+    }
+
+    .review-text {
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+
+    .review-author {
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    /* Модальное окно */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.7);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s;
+      z-index: 100;
+    }
+
+    .overlay.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .modal {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.95);
+      background: var(--white);
+      border-radius: 12px;
+      padding: 2rem;
+      max-width: 800px;
+      width: 90%;
+      max-height: 90vh;
+      overflow: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 200;
+    }
+
+    .modal.active {
+      visibility: visible;
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .modal .close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--gray);
+      transition: color 0.3s;
+    }
+
+    .modal .close:hover {
+      color: var(--accent);
+    }
+
+    .modal h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .modal h3 {
+      font-size: 1.2rem;
+      margin: 1.5rem 0 0.5rem;
+      color: var(--accent);
+    }
+
+    .modal p {
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .modal img {
+      max-width: 100%;
+      border-radius: 8px;
+      margin: 1rem 0;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .modal blockquote {
+      background: var(--light-gray);
+      padding: 1rem;
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      margin: 1rem 0;
+      font-style: italic;
+    }
+
+    .modal ul {
+      margin: 1rem 0;
+      padding-left: 1.5rem;
+    }
+
+    .modal li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Кнопка "Наверх" */
+    .scroll-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 99;
+      border: none;
+      font-size: 1.5rem;
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .scroll-top:hover {
+      transform: translateY(-5px);
+    }
+
+    /* Подвал */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: var(--white);
+      font-size: 0.9rem;
+      color: var(--gray);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Адаптивность */
+    @media (max-width: 1200px) {
+      .container {
+        padding: 0 50px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .container {
+        padding: 0 30px;
+      }
+      
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .reviews-scroll {
+        flex-wrap: wrap;
+      }
+      
+      .review-card {
+        min-width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.5rem;
+      }
+      
+      .creative-heading {
+        font-size: 2rem;
+      }
+      
+      .section {
+        margin: 3rem 0;
+      }
+      
+      .timeline:before {
+        left: 30px;
+      }
+      
+      .timeline-item {
+        flex-direction: column;
+      }
+      
+      .timeline-item:nth-child(odd) {
+        flex-direction: column;
+      }
+      
+      .timeline-date {
+        width: auto;
+        margin-bottom: 0.5rem;
+        align-self: flex-start;
+      }
+      
+      .timeline-content {
+        width: 100%;
+      }
+      
+      .container {
+        padding: 0 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .creative-heading {
+        font-size: 1.8rem;
+      }
+      
+      .nav-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+      }
+      
+      .modal {
+        padding: 1.5rem 1rem;
+      }
+      
+      .container {
+        padding: 0 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Алена Хилал-Шпиро</h1>
+  <p>Learning Experience Designer для мультикультурных и кросс-дисциплинарных проектов</p>
+  <nav>
+    <a href="#contact" class="nav-btn">Контакты</a>
+    <a href="#skills" class="nav-btn">Навыки</a>
+    <a href="#scope" class="nav-btn">Сфера работы</a>
+    <a href="#projects" class="nav-btn">Проекты</a>
+    <a href="#reviews" class="nav-btn">Отзывы</a>
+    <a href="#experience" class="nav-btn">Опыт работы</a>
+    <a href="#education" class="nav-btn">Образование</a>
+  </nav>
+</header>
+
+<main class="container">
+  <!-- Контакты -->
+  <section id="contact" class="section">
+    <h2 class="creative-heading">Поговорим о вашем проекте?</h2>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">📧</div>
+        <a href="mailto:khilal.alena@gmail.com" class="contact-text">khilal.alena@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">💬</div>
+        <a href="https://t.me/alyonakhilash" target="_blank" class="contact-text">@alyonakhilash</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Навыки -->
+  <section id="skills" class="section">
+    <h2 class="creative-heading">Навыки</h2>
+    <div class="skills-container">
+      <div class="skills-list">
+        <span class="skill-item">опытно-ориентированное обучение</span>
+        <span class="skill-item">результато-ориентированное обучение</span>
+        <span class="skill-item">проблемно-ориентированное</span>
+        <span class="skill-item">проектное обучение</span>
+        <span class="skill-item">case study</span>
+        <span class="skill-item">peer-to-peer learning</span>
+        <span class="skill-item">работа с SME</span>
+        <span class="skill-item">исследование</span>
+        <span class="skill-item">оценивание</span>
+        <span class="skill-item">проектирование образовательной среды</span>
+        <span class="skill-item">разработка SJM</span>
+        <span class="skill-item">мотивационный дизайн</span>
+        <span class="skill-item">ADDIE</span>
+        <span class="skill-item">SAM</span>
+        <span class="skill-item">PowerPoint</span>
+        <span class="skill-item">Miro</span>
+        <span class="skill-item">Figma</span>
+        <span class="skill-item">Adobe Photoshop</span>
+        <span class="skill-item">MS Teams</span>
+        <span class="skill-item">Zoom</span>
+        <span class="skill-item">Jira</span>
+        <span class="skill-item">конструкторы онлайн-курсов</span>
+        <span class="skill-item">работа с ИИ</span>
+        <span class="skill-item">автономность</span>
+        <span class="skill-item">эмпатия к обучающимся</span>
+        <span class="skill-item">работа в команде</span>
+        <span class="skill-item">навыки поиска информации</span>
+        <span class="skill-item">личная ответственность</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scope -->
+  <section id="scope" class="section">
+    <h2 class="creative-heading">Сфера работы</h2>
+    <div class="scope-grid">
+      <div class="scope-card">
+        <h3>📚 Проектирование программ</h3>
+        <ul>
+          <li>Любой сложности с нуля</li>
+          <li>Онлайн / оффлайн / на русском / на английском</li>
+          <li>Исследование запроса аудитории</li>
+          <li>Карта опыта студента</li>
+          <li>Мотивационный дизайн</li>
+        </ul>
+      </div>
+      <div class="scope-card">
+        <h3>🔍 Концепции образовательных решений</h3>
+        <ul>
+          <li>От результата</li>
+          <li>От задачи (проблемы)</li>
+          <li>От опыта</li>
+        </ul>
+      </div>
+      <div class="scope-card">
+        <h3>👩‍💻 Работа с экспертами</h3>
+        <ul>
+          <li>Брифинг экспертов</li>
+          <li>Сбор материалов</li>
+          <li>Проектирование опыта студента</li>
+        </ul>
+      </div>
+      <div class="scope-card">
+        <h3>📊 Аналитика</h3>
+        <ul>
+          <li>Измерение результативности</li>
+          <li>Правки по результатам запуска курса</li>
+          <li>Оптимизация программ</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Проекты -->
+  <section id="projects" class="section">
+    <h2 class="creative-heading">Проекты</h2>
+    <div class="projects-grid">
+      <div class="project-card" data-proj="1">
+        <img src="assets/image1.webp" alt="Карьера — БВШД">
+        <div class="project-content">
+          <h3>Карьерные траектории для дизайнеров — БВШД</h3>
+          <p>Офлайн-курс по карьерным траекториям для дизайнеров</p>
+        </div>
+      </div>
+
+       <div class="project-card" data-proj="2">
+        <img src="assets/image4.jpg" alt="AI for Product Managers">
+        <div class="project-content">
+          <h3>Курс-воронка по Generative AI для продакт-менеджеров (США, Канада, Европа, Индия) — GoPractice</h3>
+          <p>Факультатив по созданию MVP для студентов</p>
+        </div>
+      </div>
+
+      <div class="project-card" data-proj="3">
+        <img src="assets/image2.webp" alt="Презентации — Центрофинанс">
+        <div class="project-content">
+          <h3>Искусство презентации — Центрофинанс</h3>
+          <p>Курс по публичным выступлениям для финансовой организации</p>
+        </div>
+      </div>
+
+      <div class="project-card" data-proj="4">
+        <img src="assets/image3.webp" alt="Создание инноваций — Университет РФ">
+        <div class="project-content">
+          <h3>Создание инноваций в бизнесе</h3>
+          <p>Факультатив по созданию MVP для студентов университета</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Отзывы -->
+  <section id="reviews" class="section">
+    <h2 class="creative-heading">Отзывы</h2>
+    <div class="reviews-container">
+      <div class="reviews-scroll">
+        <div class="review-card">
+          <p class="review-text">"Команда сделала комплексное и вдумчивое исследование всех сторон: студентов, кураторов, стекхолдеров, SME. Получилась наполненная содержанием и потенциальным опытом рамка программы с возможностью ее адаптировать с учетом специфики конкретного курса."</p>
+          <p class="review-author">Яна Сергиевская, преподаватель БВШД</p>
+        </div>
+        <div class="review-card">
+          <p class="review-text">"Работать с вами было очень приятно и продуктивно! Вы быстро погрузились в нюансы проекта, были открыты к диалогу и учли всю обратную связь. Ваше решение выглядит продуманным и реалистичным для внедрения."</p>
+          <p class="review-author">Екатерина, руководитель отдела разработки "Центрофинанс"</p>
+        </div>
+        <div class="review-card">
+          <p class="review-text">"Решение полностью удовлетворяет меня как заказчика. Глубина проработки, предложенные идеи, их новизна и соответствие нашим продуктам и проливают свет на новые разработки и направления. С командой берем наработки команды и будем запускать у себя!"</p>
+          <p class="review-author">Наталия, CPO GoPractice</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Опыт работы -->
+  <section id="experience" class="section">
+    <h2 class="creative-heading">Опыт работы</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-date">2025</div>
+        <div class="timeline-content">
+          <h3>Яндекс Практикум</h3>
+          <p class="timeline-position">Методист курсов IT-направления</p>
+          <ul>
+            <li>Предлагала LX-решения при выпуске уроков курса</li>
+            <li>Разрабатывала решения для управления динамикой, мотивацией и когнитивной нагрузкой внутри курса по программированию для миддл-специалистов</li>
+            <li>Брифовала команду экспертов и наставников на выполнение задач по созданию и реализации программы</li>
+            <li>Анализировала учебную аналитику и делала выводы об успешности проектировочных решений и стратегий обучения</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2023</div>
+        <div class="timeline-content">
+          <h3>Школа №190</h3>
+          <p class="timeline-position">Преподаватель английского языка</p>
+          <ul>
+            <li>Проводила 100 уроков английского языка ежемесячно для учащихся начальной, средней и старшей школы</li>
+            <li>Составляла отчетную документацию</li>
+            <li>Планировала уроки и учебную деятельность в соответствии с ФГОС</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2021-2022</div>
+        <div class="timeline-content">
+          <h3>ООО "Теком"</h3>
+          <p class="timeline-position">Инженер первой категории</p>
+          <ul>
+            <li>Дизайнила схемы и инфографику с телекоммуникационным оборудованием в Figma</li>
+            <li>Верстала e-mail и лендинги (HTML, CSS)</li>
+            <li>Разрабатывала обучающие материалы, памятки, инструкции по внедрению и
+использованию электронного продукта компании для заказчиков</li>
+            <li>Создавала базу знаний по электронному продукту для коллег и заказчиков</li>
+            <li>Управляла командой из 3 дизайнеров и планировала работу команды в спринтах через
+постановку задач по SMART</li>
+            <li>Работала с командой инженеров и программистов по нахождению багов в электронном продукте компании</li>
+
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2019-2020</div>
+        <div class="timeline-content">
+          <h3>MAXIMUM EDUCATION</h3>
+          <p class="timeline-position">Преподаватель английского</p>
+          <ul>
+            <li>Готовила студентов к ОГЭ/ЕГЭ</li>
+            <li>Проводила еженедельные занятия для 15 студентов </li>
+            <li>Сопровождала две группы по 15 студентов на постоянной основе - корректировала
+расписание, осуществляла техническую и учебную поддержку, анализировала
+успеваемость студентов, работала с мотивацией</li>
+          </ul>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2019-2024</div>
+        <div class="timeline-content">
+          <h3>Частный преподаватель иностранных языков</h3>
+          <p class="timeline-position"></p>
+          <ul>
+            <li>Проводила онлайн уроки для взрослых</li>
+            <li>Организовала разговорный клуб для 13+ человек</li>
+            <li>Разработка электронных учебных материалов</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Образование -->
+  <section id="education" class="section">
+    <h2 class="creative-heading">Образование</h2>
+    <div class="education-grid">
+      <div class="education-card">
+        <h3>Нижегородский лингвистический университет им. Н.А. Добролюбова (НГЛУ)</h3>
+        <p class="education-degree">Факультет английского языка</p>
+        <p class="education-degree">Степень бакалавра «Педагогическое образование»</p>
+        <p class="education-year">2022</p>
+      </div>
+      <div class="education-card">
+        <h3>SCHOOL OF EDUCATION</h3>
+        <p class="education-degree">Профессиональная переподготовка</p>
+        <p class="education-degree">Проектирование образовательного опыта</p>
+        <p class="education-year">2024-2025</p>
+      </div>
+      <div class="education-card">
+        <h3>Яндекс Практикум</h3>
+        <p class="education-degree">Методист образовательных программ</p>
+        <p class="education-year">2024</p>
+      </div>
+      <div class="education-card">
+        <h3>MAXIMUM EDUCATION</h3>
+        <p class="education-degree">Работа с групповой динамикой онлайн</p>
+        <p class="education-year">2019</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© 2025 Алена Хилал-Шпиро</p>
+</footer>
+
+<!-- Кнопка "Наверх" -->
+<button class="scroll-top" aria-label="Наверх">↑</button>
+
+<!-- Модальное окно -->
+<div class="overlay" id="overlay"></div>
+<div class="modal" id="modal">
+  <button class="close">&times;</button>
+  <div class="modal-content" id="modal-content"></div>
+</div>
+
+<script>
+  // Анимация появления секций при скролле
+  document.addEventListener('DOMContentLoaded', function() {
+    const sections = document.querySelectorAll('.section');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+
+    // Плавный скролл для навигации
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 20,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Кнопка "Наверх"
+    const scrollTopBtn = document.querySelector('.scroll-top');
+    
+    window.addEventListener('scroll', function() {
+      if (window.pageYOffset > 300) {
+        scrollTopBtn.classList.add('visible');
+      } else {
+        scrollTopBtn.classList.remove('visible');
+      }
+    });
+    
+    scrollTopBtn.addEventListener('click', function() {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    });
+
+
+text
+// Модальное окно
+const overlay = document.getElementById('overlay');
+const modal = document.getElementById('modal');
+const modalContent = document.getElementById('modal-content');
+const closeBtn = document.querySelector('.close');
+
+document.querySelectorAll('.project-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const projectId = card.getAttribute('data-proj');
+    const project = projects[projectId];
+    
+    let content = `
+      <h2>${project.title}</h2>
+      ${project.client ? `<h3>Клиент</h3>${project.client}` : ''}
+      ${project.request ? `<h3>Запрос</h3>${project.request}` : ''}
+      ${project.solution ? `<h3>Решение</h3>${project.solution}` : ''}
+      ${project.images.join('')}
+      ${project.feedback ? `<h3>Отзыв</h3>${project.feedback}` : ''}
+      ${project.tasks ? `<h3>Мои задачи</h3>${project.tasks}` : ''}
+    `;
+    
+    modalContent.innerHTML = content;
+    overlay.classList.add('active');
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  });
+});
+
+function closeModal() {
+  overlay.classList.remove('active');
+  modal.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+overlay.addEventListener('click', closeModal);
+closeBtn.addEventListener('click', closeModal);
+
+// Закрытие по ESC
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+});
+</script>
+  
+  <script>
+  // Данные проектов
+  const projectsData = {
+    1: {
+      title: "Курс карьерных траекторий для студентов-дизайнеров БВШД",
+      client: `<p><a href="https://britishdesign.ru/" target="_blank"><strong>Британская высшая школа дизайна (БВШД)</strong></a> — это образовательное учреждение, которое готовит специалистов в области дизайна, искусства и креативных индустрий. Школа предлагает программы бакалавриата, магистратуры и дополнительного образования.</p>`,
+      request: `<p>Студенты БВШД, обучающиеся на направлениях креативной индустрии, сталкиваются с трудностями при старте карьеры: отсутствием четкой карьерной стратегии, недостатком навыков самоанализа и понимания рынка труда. Заказчику требовалось разработать курс, который помог бы студентам-дизайнерам:</p>
+      <ul>
+        <li>выстроить индивидуальную карьерную стратегию</li>
+        <li>развить навыки самопрезентации, нетворкинга и работы с заказчиками</li>
+        <li>научиться справляться с психологическими трудностями, такими как страх отказа и потеря индивидуальности</li>
+      </ul>`,
+      solution: `<p>Офлайн-курс из 7 занятий (по 3 часа с перерывом) по дисциплине "Индивидуальные карьерные траектории", который помогает студентам БВШД 2-3- курсов осознать ценность построения карьерной стратегии и развить практические навыки для старта карьеры.</p>
+      <p>Студенты погружались в реальные ситуации, связанные с карьерным стартом: анализ вакансий, самопрезентация, работа с заказчиками, нетворкинг. После каждого практического задания студенты анализировали свой опыт, фиксировали ключевые выводы и делились ими в групповых обсуждениях.</p>`,
+    solution: `<p>Курс был построен на основе опыто-ориентированного подхода с использованием цикла Колба. </p>
+    <p> <b>Почему?</b></p>
+      <ul>
+        <li>знание конструирует сам студент, а мы задаем направление - у каждого получится индивидуализированный опыт</li>
+        <li>индустрия постоянно меняется и студенты научатся рефлексировать свой опыт и адаптироваться к изменениям </li>
+        <li>позволяет студентам "проживать" ситуации из реальной жизни дизайнера через практические задания</li>
+      </ul>`,
+      images: [
+        '<img src="assets/image5.webp" alt="БВШД проект">',
+      ],
+      feedback: `<blockquote>
+        <p>команда сделала комплексное и вдумчивое исследование всех сторон: студентов, кураторов, стекхолдеров, SME</p>
+        <p>получилась наполненная содержанием и потенциальным опытом рамка программы с возможностью ее адаптировать с учетом специфики конкретного курса или даже разной творческой направленности студентов</p>
+        <p>все мои идеи и размышления мало того что встречены открытостью и готовностью думать в диалоге, так еще и учтены в работе (бесценно!)</p>
+        <p>— Яна Сергиевская, преподаватель БВШД</p>
+      </blockquote>`,
+      tasks: `<ul>
+        <li>разработка дизайна-исследования</li>
+        <li>проведение глубинных интервью c преподавателями и студентами на англйиском и русском языке</li>
+        <li>кабинетные исследования и интерпретация результатов</li>
+        <li>разработка концепции программы</li>
+        <li>проектирование учебных стратегий программы</li>
+        <li>описание образовательной среды</li>
+        <li>создание учебного плана</li>
+        <li>разработка SJM</li>
+        <li>верстка презентации </li>
+      </ul>`
+    },
+
+    2: {
+      title: "Вводный курс-воронка по Generative AI для продакт-менеджеров (США, Канада, Европа) ENG",
+      client: `<p><a href="https://gopractice.io/" target="_blank"><strong>GoPractice</strong></a> — это международная образовательная платформа, помогающая продуктовым специалистам осваивать AI и ML инструменты через практические симуляторы и курсы</p>`,
+      request: `<p>Разработка курса на английском языке. Продакт-менеджеры из США, Канады, и Европы сталкиваются с проблемами при работе с Generative AI — испытывают FOMO, не доверяют точности выводов ИИ и не знают, с чего начать погружение в искуственный интеллект. Требовалось создать бесплатный мини-курс, который:
+        <li>Даст практическое понимание GenAI за 30 минут.</li>
+        <li>Снимет психологические барьеры через интерактивные кейсы</li>
+        <li>Направит пользователей на дальнейшее обучение: подписка на блог, переход на платные курсы</li></p>`,
+      solution: `<p>Опыто-ориентированный интерактивный тест на 30-минут  с персонализированными кейсами, практикой "из первых рук", где пользователи изучили, как можно оптимизировать с помощью AI генерацию user stories, анализ метрик, дизайн интерфейсов. В тест включили мотивационные триггеры: сравнение скорости работы продакт-менеджера с/без GenAI. Включили <i> обучение через оценивание.</i></p>
+      <p> <b>Почему?</b></p>
+      <ul>
+        <li>тест не проверяет, а помогает осознать прогресс</li>
+        <li>обучение через оценивание (Black & Wiliam, 1998) повышает вовлеченность на 40-70%</li>
+        <li>позволяет студентам преодолевать психологический барьер: "Я смогу это использовать" и сразу применить знания в работе</li>
+      </ul>`,
+      images: [
+        '<img src="assets/image7.jpg" alt="gopracticre">',
+        '<img src="assets/image6.jpg" alt="gopractice">'
+      ],
+      feedback: `<blockquote>
+        <p>"Фанатастически слаженная работа команды. Структурная, логичная, понятная. Решение, предложенное командой, полностью удовлетворяет меня как заказчика. Глубина проработки, предложенные идеи, их новизна и соответствие нашим продуктам и проливают свет на новые разработки и направления. С командой берем наработки команды и будем запускать у себя!"</p>
+        <p>— Nataliya, CPO GoPractice</p>
+      </blockquote>`,
+      tasks: `<ul>
+        <li>исследование ЦА: проведение интервью с продактами из OuraRing, Booking.com, Tabby, HeadSpin </li>
+        <li>анализ рынка и бенчмаркинг: референсы и описание существующих релевантных практик</li>
+        <li>проектирование образовательной среды</li>
+        <li>сборка фреймов в миро</li>
+      </ul>`
+    },
+
+
+    3: {
+      title: "Курс по искусству презентации и публичных выступлений для сотрудников финансовой организации",
+      client: `<p><a href="https://centrofinans.ru target="_blank"><strong>Центрофинанс</strong></a> — это федеральная компания, работающая на рынке финансовых услуг 15 лет и предоставляющая быстрые займы населению. На сегодняшний день в компании работают более 2200 человек, открыто более 900 офисов обслуживания в 65 регионах РФ.</p>`,
+      request: `<p>Руководители и продакт-менеджеры «Центрофинанс» не видели ценности в подготовке презентаций и не знали, как их составить и защитить: боялись критики, а обратную связь от стейкхолдеров воспринимали как личную атаку. Это делало процесс согласования сложным: лицам, принимающим решения приходилось тратить время на уточнение деталей из-за неясных презентаций, а сотрудники теряли мотивацию. Потеря времени на встречи без конкретных результатов, риски одобрения слабых проектов и неэффективного расхода бюджета – проблемы, которые заказчик хотел решить курсом.</p>
+      <p>Заказчику требовалось:</p>
+      <ul>
+        <li>Научить команду разрабатывать презентации под разные типы встреч согласно стандарту компании (демо, защита стратегии, отчеты).</li>
+        <li>Снизить страх перед обратной связью и превратить ее в рабочий инструмент.</li>
+        <li>Научить сотрудников убедительно и доходчиво презентовать идеи ген. директору и аргументировать бизнес-решения.</li>
+      </ul>`,
+      solution: `<p>Асинхронный онлайн-курс с синхронными воркшопами длительностью 7 недель (до 4ч./нед) для руководителей направлений и продакт-менеджеров по созданию презентаций и проведению публичных выступлений, который научит выступать со структурированными презентациями в соответствии с требованиями стейкхолдеров, с акцентом на развитие навыков аргументации, уверенного публичного выступления и конструктивной работы с обратной связью.</p>
+      <p><u>Подготовка презентаций:</u> Сотрудники изучали то, как понять лиц, принимающих решения и их запрос, использовать шаблон для создания презентации и как визуализировать данные, после чего погружались в реальные рабочие ситуации, в которых они создавали презентацию под актуальный для них на данный момент тип встречи. К каждому уроку прилагаются чек-листы, который сотрудник может забрать себе для быстрого применения знаний на работе. </p>
+       <p><u>Публичные выступления:</u> Сотрудники изучали, как эффективно давать и принимать конструктивную обратную связь, удерживать контроль во время презентации и работать с конфронтацией. Для практики на курсе организованы синхронные занятия с peer-to-peer: тренинг “создание презентации” с кейс-стади и практикой, воркшоп “обратная связь”, воркшоп “работа со сложной аудиторией”. На занятиях сотрудники могли поработать с коллегами в безопасной среде над комплексным навыком разработки презентаций.</p>
+       <p>Курс был построен на основе четких образовательных результатов и конструктивной согласованности с акцентом на практико-ориентированность.</p>
+       <p> <b>Почему?</b></p>
+        <ul>
+        <li>каждый элемент курса был привязан к конкретным навыкам, которые участники должны были освоить</li>  
+        <li>упор на практические задания, приближенные к профессиональным задачам – позволяет быстро перенести навыки из учебной среды в рабочую</li>  
+        <li>согласованность предотвратила разрыв между теорией и практикой – участники не просто читали теорию, а сразу применяли знания в рабочих сценариях. Оценка фокусировалась на реальных навыках, а не абстрактных тестах</li>  
+        <li>результаты курса измеримы</li>  
+        </ul>
+       `,
+      images: [
+        '<img src="assets/image8.webp" alt="centrofinans">',
+      ],
+      feedback: `<blockquote>
+        <p>"Работать с вами было очень приятно и продуктивно! Вы быстро погрузились в нюансы проекта, были открыты к диалогу и учли всю обратную связь. Ваше решение выглядит продуманным и реалистичным для внедрения. И мы обязательно возьмем его в работу. Большое спасибо за ваш труд!"</p>
+        <p>— Екатерина, руководитель отдела разработки учебно-методических материалов “Центрофинанс”</p>
+      </blockquote>`,
+      tasks: `<ul>
+        <li>брифинг заказчика</li>
+        <li>дизайн исследования, постановка исследовательских вопросов и гипотез</li>
+        <li>кабинетные и пользовательские исследования – опрос сотрудников компании, интерпретация и визуализация результатов</li>
+        <li>разработка концепции программы</li>
+        <li>проектирование учебных стратегий программы</li>
+        <li>создание образовательной среды согласно потребностям человека в обучении по Райан и Деси (теория самодетерминации)</li>
+        <li>проектирование SJM и мотивационного дизайна</li>
+        <li>верстка презентации</li>
+      </ul>`
+    },
+
+
+    4: {
+      title: "Курс по созданию инноваций для студентов магистратуры",
+      client: `<p>Магистерская программа «Управление, менеджмент и инновации» регионального университета РФ, направленная на подготовку студентов к разработке экономически привлекательных инновационных проектов через клиентский опыт и создание MVP.</p>`,
+      request: `<p>Спроектировать факультатив, который cфокусирован на проектной деятельности с акцентом на клиентоцентричность и создание MVP. Важно обеспечить студентов практическими навыками для разработки прототипов и презентации результатов перед компанией-партнером. Предполагается, что такой курс повысит привлекательность магистратуры за счет прикладного формата и карьерных перспектив. Заказчик также хотел укрепить партнерство с известной финтех-компанией через подготовку кадров и выявление талантов для трудоустройства.</p>`,
+      solution: '<p>Курс в смешанном формате, продолжительностью 3–4 месяца, где студенты проходят путь от клиентского исследования до питчинга MVP, работая в командах над реальными бизнес-задачами. Студенты погрузятся в исследовательскую работу через оффлайн-интенсивы, проведут клиентские исследования в группах, обучаясь через онлайн-платформу и синхронные онлайн-встречи, исследуют рыночную и финансовую привлекательность продукта и презентуют продукт очно.</p><p>Программа состоит из 5 блоков: <p><u>3 образовательных интенсива:</u> <li>погружение в исследовательскую работу</li> <li>анализ результатов и работа с гипотезами</li> <li>представление продукта</li></p> <p> <u>2 цикла исследовательской работы:</u> <li>клиентское исследование</li> <li>исследование рыночной и финансовой привлекательности продуктов</li> </p><p>Курс был построен на основе проектного обучения.</p><p><b>Почему?</b></p><p> <li>дает нам возможность сочетать в проектировании элементы опыто-ориентированного подхода, и ориентацию на человека, и ориентацию на результат</li> <li>студенты получат опыт решения реальной проблемы/задачи с возможностью наблюдать результат - созданный MVP продукта</li> <li>студенты прокачают soft skills: навык командной работы, общения, решения проблем и креативного мышления</li> </p></p>',
+      images: [
+        '<img src="assets/image9.webp" alt="innovations">',
+      ],
+    
+      tasks: `<ul>
+        <li>кабинетные исследования, анализ исследований про тренды и обучающие программы по инновациям, сбор результатов и их визуализация</li>
+        <li>интерпретация результатов опросов студентов</li>
+        <li>разработка концепции программы</li>
+        <li>работа с конструктивной согласованностью</li>
+        <li>верстка презентации</li>
+      </ul>`
+      },
+  };
+
+  // Инициализация модального окна
+  document.addEventListener('DOMContentLoaded', function() {
+    const overlay = document.getElementById('overlay');
+    const modal = document.getElementById('modal');
+    const modalContent = document.getElementById('modal-content');
+    const closeBtn = document.querySelector('.close');
+
+    // Обработчик клика по карточкам проектов
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('click', function() {
+        const projectId = this.getAttribute('data-proj');
+        const project = projectsData[projectId];
+        
+        if (project) {
+          let content = `
+            <h2>${project.title}</h2>
+            ${project.client ? `<h3>Клиент</h3>${project.client}` : ''}
+            ${project.request ? `<h3>Запрос</h3>${project.request}` : ''}
+            ${project.solution ? `<h3>Решение</h3>${project.solution}` : ''}
+            ${project.images.join('')}
+            ${project.feedback ? `<h3>Отзыв</h3>${project.feedback}` : ''}
+            ${project.tasks ? `<h3>Мои задачи</h3>${project.tasks}` : ''}
+          `;
+          
+          modalContent.innerHTML = content;
+          overlay.classList.add('active');
+          modal.classList.add('active');
+          document.body.style.overflow = 'hidden';
+        }
+      });
+    });
+
+    // Закрытие модального окна
+    function closeModal() {
+      overlay.classList.remove('active');
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    overlay.addEventListener('click', closeModal);
+    closeBtn.addEventListener('click', closeModal);
+
+    // Закрытие по ESC
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeModal();
+    });
+  });
+</script>
+
+</body> </html>
