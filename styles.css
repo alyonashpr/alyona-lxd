@@ -224,3 +224,5 @@ dialog {
   .case-neighbor { min-height: 52px; }
   .step-arrow { width: 52px; height: 52px; }
 }
+
+.project .category + h3 { margin-top: 13px; }
