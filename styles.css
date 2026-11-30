@@ -84,11 +84,11 @@ h2 { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1; font-weight: 900; le
   padding: 6px;
   border: 1px solid #ffffffb5;
   border-radius: 99px;
-  background: linear-gradient(155deg, #ffffffa8, #f8f8ec70 55%, #ffffff4d), #f1f2e58c;
+  background: linear-gradient(155deg, #ffffff73, #f8f8ec26 55%, #ffffff14), #f1f2e53d;
   -webkit-backdrop-filter: blur(20px) saturate(150%);
   backdrop-filter: blur(20px) saturate(150%);
   box-shadow: inset 0 1px 2px #fffffff2, inset 0 -1px 2px #35432915,
-    0 0 0 1px #4d614514, 0 7px 26px #2a2a201a;
+    0 0 0 1px #4d614514, 0 7px 24px #2a2a2012;
 }
 .step-arrow { width: 60px; height: 60px; display: grid; place-items: center; color: var(--ink); text-decoration: none; font-weight: 900; font-size: 1.65rem; border-radius: 50%; }
 .step-arrow:hover { background: #eae8df; }
@@ -107,8 +107,8 @@ progress::-moz-progress-bar { background: #657655; border-radius: 10px; }
 .case h3 { font-size: 1rem; margin: 22px 0 6px; }
 .case p { line-height: 1.55; color: var(--muted); }
 dialog { width: min(590px, calc(100% - 28px)); max-height: min(80svh, 650px); padding: 0 28px 28px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; }
-dialog::backdrop { background: #28282065; }
-.dialog-top { position: sticky; top: 0; display: flex; justify-content: flex-end; padding-top: 12px; background: var(--paper); }
+dialog::backdrop { background: #292b234a; }
+.dialog-top { position: sticky; top: 0; display: flex; justify-content: flex-end; padding-top: 12px; }
 .close { border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); width: 44px; height: 44px; font-size: 1.4rem; cursor: pointer; }
 #case-content .case { margin: 0; padding: 4px 0 0; }
 @media (max-width: 700px) {
@@ -190,6 +190,11 @@ dialog {
   max-height: 90svh;
   overflow: auto;
   padding: 0 20px 20px;
+  border-color: #ffffffb8;
+  background: linear-gradient(150deg, #ffffff78, #f7f5ef1a 68%), #f7f5efe0;
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  backdrop-filter: blur(22px) saturate(135%);
+  box-shadow: inset 0 1px 1px #ffffffed, 0 16px 58px #282b2329;
 }
 .case-carousel { display: grid; grid-template-columns: 128px minmax(0, 1fr) 128px; align-items: center; gap: 14px; }
 #case-content { min-width: 0; max-height: calc(90svh - 85px); overflow: auto; overscroll-behavior: contain; }

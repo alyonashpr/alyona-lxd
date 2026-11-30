@@ -6,26 +6,51 @@ const next = document.querySelector('#next-section');
 const progress = document.querySelector('#section-progress');
 const stepName = document.querySelector('#step-name');
 const stepNumber = document.querySelector('#step-number');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let active = -1;
+let requestedSection = 0;
+let fadeOut;
 
 function updateSection() {
   const readingLine = 55;
-  let active = 0;
+  requestedSection = 0;
   sections.forEach((section, index) => {
-    if (section.getBoundingClientRect().top <= readingLine) active = index;
+    if (section.getBoundingClientRect().top <= readingLine) requestedSection = index;
   });
 
   const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-  if (atEnd) active = sections.length - 1;
+  if (atEnd) requestedSection = sections.length - 1;
+  if (requestedSection === active || fadeOut) return;
 
-  if (controls.parentElement === sections[active]) return;
-  sections[active].append(controls);
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    controls.getAnimations().forEach(animation => animation.cancel());
-    controls.animate(
-      [{ opacity: 0, transform: 'translateY(8px) scale(.98)' }, { opacity: 1, transform: 'none' }],
-      { duration: 330, easing: 'cubic-bezier(.2, .7, .3, 1)' }
-    );
+  if (active === -1 || reducedMotion.matches) {
+    placeControls(requestedSection);
+    return;
   }
+
+  const opacity = getComputedStyle(controls).opacity;
+  controls.getAnimations().forEach(animation => animation.cancel());
+  fadeOut = controls.animate([{ opacity }, { opacity: 0 }], {
+    duration: 160,
+    easing: 'ease-in',
+    fill: 'forwards'
+  });
+
+  fadeOut.onfinish = () => {
+    placeControls(requestedSection);
+    fadeOut.cancel();
+    fadeOut = null;
+    controls.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 240,
+      easing: 'ease-out'
+    });
+  };
+}
+
+function placeControls(index) {
+  if (active === index) return;
+  active = index;
+  const focusedArrow = document.activeElement;
+  sections[active].append(controls);
 
   if (active > 0) {
     previous.href = '#' + sections[active - 1].id;
@@ -41,6 +66,9 @@ function updateSection() {
   stepName.textContent = sectionNames[active];
   stepNumber.textContent = (active + 1) + ' / ' + sections.length;
   progress.value = active + 1;
+  if (focusedArrow === next || (focusedArrow === previous && active > 0)) {
+    focusedArrow.focus({ preventScroll: true });
+  }
 }
 
 controls.hidden = false;
