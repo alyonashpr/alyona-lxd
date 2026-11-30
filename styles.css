@@ -73,10 +73,26 @@ h2 { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1; font-weight: 900; le
 .contact { display: flex; gap: 16px; align-items: flex-start; padding-top: 15px; }
 .contact a { text-underline-offset: 4px; }
 .section { position: relative; }
-.section-controls { position: absolute; bottom: 16px; right: 0; display: flex; align-items: center; gap: 13px; z-index: 3; background: #fbfaf6; padding: 6px; border: 1px solid var(--line); border-radius: 99px; box-shadow: 0 5px 24px #2a2a2014; }
+.section-controls {
+  position: absolute;
+  bottom: 16px;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 6px;
+  border: 1px solid #ffffffb5;
+  border-radius: 99px;
+  background: linear-gradient(155deg, #ffffffa8, #f8f8ec70 55%, #ffffff4d), #f1f2e58c;
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: inset 0 1px 2px #fffffff2, inset 0 -1px 2px #35432915,
+    0 0 0 1px #4d614514, 0 7px 26px #2a2a201a;
+}
 .step-arrow { width: 60px; height: 60px; display: grid; place-items: center; color: var(--ink); text-decoration: none; font-weight: 900; font-size: 1.65rem; border-radius: 50%; }
 .step-arrow:hover { background: #eae8df; }
-.step-arrow.next { background: #2d3628; color: #fff; }
+.step-arrow.next { background: linear-gradient(155deg, #627458, #2d3628 72%); color: #fff; box-shadow: inset 0 1px 1px #ffffff70, 0 2px 5px #2d36283d; }
 .step-arrow.next:hover { background: #485641; }
 .step-arrow[aria-disabled="true"] { visibility: hidden; }
 .step-progress { width: clamp(104px, 13vw, 158px); }

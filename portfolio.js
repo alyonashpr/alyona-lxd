@@ -19,6 +19,13 @@ function updateSection() {
 
   if (controls.parentElement === sections[active]) return;
   sections[active].append(controls);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    controls.getAnimations().forEach(animation => animation.cancel());
+    controls.animate(
+      [{ opacity: 0, transform: 'translateY(8px) scale(.98)' }, { opacity: 1, transform: 'none' }],
+      { duration: 330, easing: 'cubic-bezier(.2, .7, .3, 1)' }
+    );
+  }
 
   if (active > 0) {
     previous.href = '#' + sections[active - 1].id;
