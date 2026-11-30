@@ -129,6 +129,18 @@ dialog::backdrop { background: #28282065; }
 .skills { margin: 22px 0 0; padding-left: 20px; line-height: 1.5; }
 .skills li + li { margin-top: 7px; }
 .skills li::marker { color: var(--accent); }
+.work-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 12px;
+  color: var(--accent);
+  font-weight: 900;
+  text-decoration: none;
+}
+.work-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
 .projects { padding-bottom: 110px; }
 .british { --card-base: #f4ebd2; --card-edge: #e3d5b7; --art: #dfca95; --art-dark: #756133; }
 .neos { --card-base: #e7edf0; --card-edge: #d4dfe4; --art: #c5d5df; --art-dark: #4b6977; }
