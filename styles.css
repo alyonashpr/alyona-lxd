@@ -76,7 +76,6 @@ h2 { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1; font-weight: 900; le
 .step-arrow:hover { background: #eae8df; }
 .step-arrow.next { background: #2d3628; color: #fff; }
 .step-arrow.next:hover { background: #485641; }
-.step-arrow[aria-disabled="true"] { display: none; }
 .step-progress { width: clamp(104px, 13vw, 158px); }
 .step-label { display: flex; justify-content: space-between; font-size: .86rem; font-weight: 900; gap: 7px; }
 progress { display: block; width: 100%; height: 7px; margin-top: 7px; appearance: none; border: 0; border-radius: 10px; color: #657655; background: #e2e3d7; overflow: hidden; }

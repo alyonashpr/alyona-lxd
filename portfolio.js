@@ -1,7 +1,6 @@
 const sections = [...document.querySelectorAll('main > .section')];
 const sectionNames = ['About', 'Projects', 'Resume'];
 const controls = document.querySelector('#section-controls');
-const previous = document.querySelector('#previous-section');
 const next = document.querySelector('#next-section');
 const progress = document.querySelector('#section-progress');
 const stepName = document.querySelector('#step-name');
@@ -16,13 +15,6 @@ function updateSection() {
 
   const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
   if (atEnd) active = sections.length - 1;
-
-  if (active > 0) {
-    previous.href = '#' + sections[active - 1].id;
-    previous.removeAttribute('aria-disabled');
-  } else {
-    previous.setAttribute('aria-disabled', 'true');
-  }
 
   const last = active === sections.length - 1;
   next.href = '#' + sections[last ? 0 : active + 1].id;
