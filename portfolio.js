@@ -65,20 +65,13 @@ function describeNeighbor(button, link, direction) {
 function markViewed(link) {
   if (!link) return;
   viewed.add(link.hash);
-  showViewed();
-}
-
-function showViewed() {
-  caseLinks.forEach(link => {
-    link.closest('.project').querySelector('.viewed').hidden = !viewed.has(link.hash);
-  });
+  link.closest('.project').classList.add('is-viewed');
   viewCount.textContent = viewed.size;
 }
 
 if (typeof dialog.showModal === 'function') {
   caseLibrary.hidden = true;
   viewCount.parentElement.hidden = false;
-  showViewed();
   updateSection();
 
   caseLinks.forEach(link => {
@@ -136,7 +129,7 @@ if (typeof dialog.showModal === 'function') {
     if (openedBy && location.hash === openedBy.hash) {
       history.replaceState(null, '', '#projects');
     }
-    openedBy?.focus();
+    openedBy?.focus({ preventScroll: true });
   });
 
   window.addEventListener('hashchange', openLinkedCase);
