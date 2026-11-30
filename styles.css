@@ -53,7 +53,7 @@ h2 { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1; font-weight: 900; le
 .scenario i:first-child { grid-column: 1 / -1; opacity: .19; }
 .scenario i:nth-child(3) { opacity: .72; }
 .scenario i:last-child { grid-column: 1 / -1; opacity: .15; }
-.project-body { padding: 15px 13px 12px; flex: 1; }
+.project-body { padding: 15px 13px 27px; flex: 1; }
 .category { color: var(--muted); }
 .project h3 { margin: 7px 0 6px; font-size: clamp(1.05rem, 1.7vw, 1.45rem); letter-spacing: -.035em; }
 .project-body > p:last-child { font-size: .94rem; color: var(--muted); line-height: 1.48; }
@@ -123,7 +123,7 @@ dialog::backdrop { background: #292b234a; }
   .cover { grid-row: 1 / 3; aspect-ratio: auto; margin: 0; }
   .lesson, .journey, .scenario { width: 78%; height: 52%; }
   .lesson span { right: 4%; }
-  .project-body { padding: 5px 2px 7px 0; }
+  .project-body { padding: 5px 2px 18px 0; }
   .project h3 { margin: 4px 0; }
   .project-body .category { font-size: .65rem; }
   .project-body > p:last-child { font-size: .84rem; }
