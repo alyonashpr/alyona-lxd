@@ -279,7 +279,7 @@ main { position: relative; isolation: isolate; }
   .section-controls { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
   main { overflow-x: clip; }
   .botanical-branch {
-    left: 14vw;
+    left: 22vw;
     right: auto;
     width: 116vw;
     height: auto;
