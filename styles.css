@@ -109,7 +109,7 @@ progress::-moz-progress-bar { background: #657655; border-radius: 10px; }
 dialog { width: min(590px, calc(100% - 28px)); max-height: min(80svh, 650px); padding: 0 28px 28px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 18px; }
 dialog::backdrop { background: #292b234a; }
 .dialog-top { position: sticky; top: 0; display: flex; justify-content: flex-end; padding-top: 12px; }
-.close { border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); width: 44px; height: 44px; font-size: 1.4rem; cursor: pointer; }
+.close { border: 1px solid var(--line); border-radius: 7px; background: transparent; color: var(--ink); width: 44px; height: 44px; font-size: 1.4rem; cursor: pointer; }
 #case-content .case { margin: 0; padding: 4px 0 0; }
 @media (max-width: 700px) {
   .shell { width: calc(100% - 32px); }
