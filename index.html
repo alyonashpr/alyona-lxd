@@ -10,31 +10,25 @@
   <script src="portfolio.js" defer></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="wordmark" href="#about"><span class="mark" aria-hidden="true">A.</span> Alena Khilal-Shpiro</a>
-      <nav aria-label="Main navigation">
-        <a href="#about" aria-current="location">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#resume">Resume</a>
-      </nav>
-    </div>
-  </header>
-
   <main>
-    <section id="about" class="hero section" aria-labelledby="intro-title">
+    <section id="about" class="hero section shell" aria-labelledby="intro-title">
+      <div class="portrait"><span>Portrait</span></div>
       <div class="intro">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Portfolio</p>
-        <h1 id="intro-title">Learning Experience<br>Designer<span class="accent">.</span></h1>
-        <p class="intro-copy">I’m Alena. I write lessons, assessments, and practice activities, interview subject-matter experts to understand how they work, and partner with stakeholders to set learning goals. In the projects below, you’ll see how I turn that work into practical learning for adults.</p>
-        <a class="intro-link" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+        <p class="eyebrow">Alena Khilal-Shpiro</p>
+        <h1 id="intro-title">Learning Experience Designer<span class="accent">.</span></h1>
+        <p class="intro-copy">I design learning for adults. In the projects below, you’ll see how I turn research and expert knowledge into materials people can use at work.</p>
+        <ul class="skills">
+          <li>Write lessons, assessments, and practice activities</li>
+          <li>Interview subject-matter experts and turn their knowledge into practical examples</li>
+          <li>Partner with stakeholders to define learning goals and review materials</li>
+        </ul>
       </div>
     </section>
 
     <section id="projects" class="section projects shell" aria-labelledby="projects-title">
       <div class="section-heading">
         <h2 id="projects-title">Selected work<span class="accent">.</span></h2>
-        <p class="view-count" aria-live="polite" hidden><span id="view-count">0</span> of 3 viewed</p>
+        <p class="view-count" aria-live="polite" hidden><span id="view-count">0</span> of 5 viewed</p>
       </div>
 
       <div class="project-grid">
@@ -48,7 +42,7 @@
             <p>Used learner feedback and course data to guide revisions for experienced professionals.</p>
           </div>
           <div class="card-footer">
-            <a class="case-link" href="#case-yandex" aria-label="View case: Yandex Practicum">View case <span aria-hidden="true">↗</span></a>
+            <a class="case-link" href="#case-yandex" aria-label="Open Yandex Practicum"><span aria-hidden="true">↗</span></a>
             <span class="viewed" hidden>✓ Viewed</span>
           </div>
         </article>
@@ -63,7 +57,7 @@
             <p>Mapped the learner journey and wrote and reviewed content for Mastering AI.</p>
           </div>
           <div class="card-footer">
-            <a class="case-link" href="#case-jobescape" aria-label="View case: JobEscape">View case <span aria-hidden="true">↗</span></a>
+            <a class="case-link" href="#case-jobescape" aria-label="Open JobEscape"><span aria-hidden="true">↗</span></a>
             <span class="viewed" hidden>✓ Viewed</span>
           </div>
         </article>
@@ -78,7 +72,30 @@
             <p>Co-designed a 30-minute English-language GenAI course for product managers.</p>
           </div>
           <div class="card-footer">
-            <a class="case-link" href="#case-gopractice" aria-label="View case: GoPractice (US)">View case <span aria-hidden="true">↗</span></a>
+            <a class="case-link" href="#case-gopractice" aria-label="Open GoPractice (US)"><span aria-hidden="true">↗</span></a>
+            <span class="viewed" hidden>✓ Viewed</span>
+          </div>
+        </article>
+        <article class="project british">
+          <div class="cover" aria-hidden="true"><div class="journey"><i></i><i></i><i></i></div></div>
+          <div class="project-body">
+            <p class="category">Career development</p>
+            <h3>British Higher School of Art and Design</h3>
+            <p>Designed a career strategy course for students across six design disciplines.</p>
+          </div>
+          <div class="card-footer">
+            <a class="case-link" href="#case-british" aria-label="Open British Higher School of Art and Design"><span aria-hidden="true">↗</span></a>
+            <span class="viewed" hidden>✓ Viewed</span>
+          </div>
+        </article>
+        <article class="project neos">
+          <div class="cover" aria-hidden="true"><div class="scenario"><i></i><i></i><i></i><i></i></div></div>
+          <div class="project-body">
+            <h3>Neos</h3>
+            <p>Project details to be added.</p>
+          </div>
+          <div class="card-footer">
+            <a class="case-link" href="#case-neos" aria-label="Open Neos"><span aria-hidden="true">↗</span></a>
             <span class="viewed" hidden>✓ Viewed</span>
           </div>
         </article>
@@ -105,29 +122,82 @@
       <article id="case-yandex" class="case" aria-labelledby="case-yandex-title">
         <p class="category">Course redesign</p>
         <h2 id="case-yandex-title">Yandex Practicum</h2>
+        <div class="case-media" aria-label="Project images">
+          <!-- Replace this placeholder with one or more img elements. -->
+          <div class="media-placeholder">Project images</div>
+        </div>
         <p>Improving courses for experienced professionals.</p>
         <h3>My role</h3>
         <p>I reviewed lessons and project materials, briefed subject-matter experts, and used learner feedback and course data to recommend changes.</p>
         <h3>Outcome</h3>
         <p>The course team implemented recommendations during a redesign.</p>
+        <figure class="case-chart">
+          <!-- Replace the placeholder with the finished chart and an accessible description. -->
+          <div class="media-placeholder">Project chart</div>
+        </figure>
       </article>
       <article id="case-jobescape" class="case" aria-labelledby="case-jobescape-title">
         <p class="category">Course development</p>
         <h2 id="case-jobescape-title">JobEscape</h2>
+        <div class="case-media" aria-label="Project images">
+          <!-- Replace this placeholder with one or more img elements. -->
+          <div class="media-placeholder">Project images</div>
+        </div>
         <p>Mastering AI, a course for adult learners at a Kazakhstan-based startup.</p>
         <h3>My role</h3>
         <p>I mapped the learner journey, wrote instructional content, and reviewed materials for the course.</p>
         <h3>Evaluation</h3>
         <p>I collected learner metrics to evaluate the course experience.</p>
+        <figure class="case-chart">
+          <!-- Replace the placeholder with the finished chart and an accessible description. -->
+          <div class="media-placeholder">Project chart</div>
+        </figure>
       </article>
       <article id="case-gopractice" class="case" aria-labelledby="case-gopractice-title">
         <p class="category">Interactive learning</p>
         <h2 id="case-gopractice-title">GoPractice (US)</h2>
+        <div class="case-media" aria-label="Project images">
+          <!-- Replace this placeholder with one or more img elements. -->
+          <div class="media-placeholder">Project images</div>
+        </div>
         <p>An English-language introduction to generative AI for product managers.</p>
         <h3>My role</h3>
         <p>I interviewed product managers and helped turn their workflows into interactive scenarios.</p>
         <h3>Deliverable</h3>
         <p>A 30-minute learning experience with practice in writing user stories, interpreting metrics, and exploring interface designs.</p>
+        <figure class="case-chart">
+          <!-- Replace the placeholder with the finished chart and an accessible description. -->
+          <div class="media-placeholder">Project chart</div>
+        </figure>
+      </article>
+      <article id="case-british" class="case" aria-labelledby="case-british-title">
+        <p class="category">Career development</p>
+        <h2 id="case-british-title">British Higher School of Art and Design</h2>
+        <div class="case-media" aria-label="Project images">
+          <!-- Replace this placeholder with one or more img elements. -->
+          <div class="media-placeholder">Project images</div>
+        </div>
+        <p>A seven-session career strategy course for students across six design disciplines.</p>
+        <h3>My role</h3>
+        <p>I interviewed students and instructors in English and Russian and designed activities around job search, self-presentation, and networking.</p>
+        <h3>Outcome</h3>
+        <p>Students developed personal career plans and reported greater confidence in planning their next steps.</p>
+        <figure class="case-chart">
+          <!-- Replace the placeholder with the finished chart and an accessible description. -->
+          <div class="media-placeholder">Project chart</div>
+        </figure>
+      </article>
+      <article id="case-neos" class="case" aria-labelledby="case-neos-title">
+        <h2 id="case-neos-title">Neos</h2>
+        <div class="case-media" aria-label="Project images">
+          <!-- Replace this placeholder with one or more img elements. -->
+          <div class="media-placeholder">Project images</div>
+        </div>
+        <p>Project details to be added.</p>
+        <figure class="case-chart">
+          <!-- Replace the placeholder with the finished chart and an accessible description. -->
+          <div class="media-placeholder">Project chart</div>
+        </figure>
       </article>
     </div>
   </main>
@@ -143,7 +213,15 @@
 
   <dialog id="case-dialog" aria-label="Project case study">
     <div class="dialog-top"><form method="dialog"><button type="submit" class="close" aria-label="Close case study" autofocus>×</button></form></div>
-    <div id="case-content"></div>
+    <div class="case-carousel">
+      <button class="case-neighbor" id="case-previous" type="button">
+        <span aria-hidden="true">←</span><span class="neighbor-title"></span>
+      </button>
+      <div id="case-content"></div>
+      <button class="case-neighbor" id="case-next" type="button">
+        <span class="neighbor-title"></span><span aria-hidden="true">→</span>
+      </button>
+    </div>
   </dialog>
 </body>
 </html>
