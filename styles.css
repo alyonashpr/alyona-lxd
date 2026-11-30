@@ -276,10 +276,12 @@ main { position: relative; isolation: isolate; }
 .learning-quote figcaption { color: var(--muted); font-size: .83rem; line-height: 1.5; }
 .learning-quote a { text-underline-offset: 3px; }
 @media (max-width: 700px) {
+  main { overflow-x: clip; }
   .botanical-branch {
-    width: min(76vw, 350px);
-    object-fit: contain;
-    object-position: right top;
+    left: 0;
+    right: auto;
+    width: 116vw;
+    height: auto;
     opacity: .14;
   }
 }
