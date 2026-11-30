@@ -58,7 +58,7 @@ h2 { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1; font-weight: 900; le
 .project h3 { margin: 7px 0 6px; font-size: clamp(1.05rem, 1.7vw, 1.45rem); letter-spacing: -.035em; }
 .project-body > p:last-child { font-size: .94rem; color: var(--muted); line-height: 1.48; }
 .card-footer { margin: 0 13px; padding: 12px 0 14px; border-top: 1px solid var(--card-edge); display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .8rem; font-weight: 900; }
-.project:not(:has(.viewed:not([hidden]))) .card-footer { border-top-color: transparent; }
+.card-footer:has(.viewed[hidden]) { display: none; }
 .case-link { text-decoration: none; }
 .case-link::after { content: ''; position: absolute; inset: 0; border-radius: 16px; }
 .case-link:focus-visible { outline: none; }
