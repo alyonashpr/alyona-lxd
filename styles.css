@@ -72,12 +72,13 @@ h2 { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1; font-weight: 900; le
 .experience li > span { white-space: nowrap; font-size: .86rem; }
 .contact { display: flex; gap: 16px; align-items: flex-start; padding-top: 15px; }
 .contact a { text-underline-offset: 4px; }
-.section-controls { position: fixed; bottom: max(16px, env(safe-area-inset-bottom)); right: max(22px, calc((100vw - 1120px) / 2)); display: flex; align-items: center; gap: 13px; z-index: 3; background: #fbfaf6; padding: 6px; border: 1px solid var(--line); border-radius: 99px; box-shadow: 0 5px 24px #2a2a2014; }
+main > .section { position: relative; padding-bottom: 110px; }
+.section-controls { position: absolute; bottom: 16px; right: 0; display: flex; align-items: center; gap: 13px; z-index: 3; background: #fbfaf6; padding: 6px; border: 1px solid var(--line); border-radius: 99px; box-shadow: 0 5px 24px #2a2a2014; }
 .step-arrow { width: 60px; height: 60px; display: grid; place-items: center; color: var(--ink); text-decoration: none; font-weight: 900; font-size: 1.65rem; border-radius: 50%; }
 .step-arrow:hover { background: #eae8df; }
 .step-arrow.next { background: #2d3628; color: #fff; }
 .step-arrow.next:hover { background: #485641; }
-.step-arrow[aria-disabled="true"] { visibility: hidden; }
+
 .step-progress { width: clamp(104px, 13vw, 158px); }
 .step-label { display: flex; justify-content: space-between; font-size: .86rem; font-weight: 900; gap: 7px; }
 progress { display: block; width: 100%; height: 7px; margin-top: 7px; appearance: none; border: 0; border-radius: 10px; color: #657655; background: #e2e3d7; overflow: hidden; }
@@ -113,7 +114,6 @@ dialog::backdrop { background: #28282065; }
   .card-footer { margin: 0; padding: 7px 2px 2px 0; }
   .resume { min-height: 100svh; padding-bottom: 98px; }
   .resume-content { grid-template-columns: 1fr; gap: 10px; }
-  .section-controls { right: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -6,8 +6,8 @@
   <meta name="description" content="Selected learning design projects by Alena Khilal-Shpiro.">
   <title>Alena Khilal-Shpiro — Learning Experience Designer</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
-  <link rel="stylesheet" href="styles.css?v=5">
-  <script src="portfolio.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script src="portfolio.js?v=4" defer></script>
 </head>
 <body>
   <main>
@@ -32,6 +32,14 @@
           <li>Partner with stakeholders to define learning goals and review materials</li>
         </ul>
         <a class="work-link" href="#projects">Explore my work <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="section-controls">
+        <span class="step-arrow" aria-hidden="true"></span>
+        <div class="step-progress">
+          <div class="step-label"><span>About</span><span>1 / 3</span></div>
+          <progress aria-label="Section progress" value="1" max="3"></progress>
+        </div>
+        <a class="step-arrow next" href="#projects" aria-label="Next section">↓</a>
       </div>
     </section>
 
@@ -110,6 +118,14 @@
           </div>
         </article>
       </div>
+      <div class="section-controls">
+        <a class="step-arrow" href="#about" aria-label="Previous section">↑</a>
+        <div class="step-progress">
+          <div class="step-label"><span>Projects</span><span>2 / 3</span></div>
+          <progress aria-label="Section progress" value="2" max="3"></progress>
+        </div>
+        <a class="step-arrow next" href="#resume" aria-label="Next section">↓</a>
+      </div>
     </section>
 
     <section id="resume" class="section resume shell" aria-labelledby="resume-title">
@@ -124,6 +140,14 @@
           <a href="mailto:khilal.alena@gmail.com">Email <span aria-hidden="true">↗</span></a>
           <a href="https://www.linkedin.com/in/alena-khilal-shpiro/">LinkedIn <span aria-hidden="true">↗</span></a>
         </div>
+      </div>
+      <div class="section-controls">
+        <a class="step-arrow" href="#projects" aria-label="Previous section">↑</a>
+        <div class="step-progress">
+          <div class="step-label"><span>Resume</span><span>3 / 3</span></div>
+          <progress aria-label="Section progress" value="3" max="3"></progress>
+        </div>
+        <a class="step-arrow next" href="#about" aria-label="Back to About">↑</a>
       </div>
     </section>
 
@@ -211,15 +235,6 @@
       </article>
     </div>
   </main>
-
-  <div class="section-controls" id="section-controls" hidden>
-    <a class="step-arrow" id="previous-section" href="#about" aria-label="Previous section" aria-disabled="true">↑</a>
-    <div class="step-progress">
-      <div class="step-label"><span id="step-name">About</span><span id="step-number">1 / 3</span></div>
-      <progress id="section-progress" aria-label="Section progress" value="1" max="3"></progress>
-    </div>
-    <a class="step-arrow next" id="next-section" href="#projects" aria-label="Next section">↓</a>
-  </div>
 
   <dialog id="case-dialog" aria-label="Project case study">
     <div class="dialog-top"><form method="dialog"><button type="submit" class="close" aria-label="Close case study" autofocus>×</button></form></div>

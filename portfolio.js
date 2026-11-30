@@ -1,43 +1,3 @@
-const sections = [...document.querySelectorAll('main > .section')];
-const sectionNames = ['About', 'Projects', 'Resume'];
-const controls = document.querySelector('#section-controls');
-const previous = document.querySelector('#previous-section');
-const next = document.querySelector('#next-section');
-const progress = document.querySelector('#section-progress');
-const stepName = document.querySelector('#step-name');
-const stepNumber = document.querySelector('#step-number');
-
-function updateSection() {
-  const readingLine = 55;
-  let active = 0;
-  sections.forEach((section, index) => {
-    if (section.getBoundingClientRect().top <= readingLine) active = index;
-  });
-
-  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-  if (atEnd) active = sections.length - 1;
-
-  if (active > 0) {
-    previous.href = '#' + sections[active - 1].id;
-    previous.removeAttribute('aria-disabled');
-  } else {
-    previous.setAttribute('aria-disabled', 'true');
-  }
-
-  const last = active === sections.length - 1;
-  next.href = '#' + sections[last ? 0 : active + 1].id;
-  next.textContent = last ? '↑' : '↓';
-  next.setAttribute('aria-label', last ? 'Back to About' : 'Next section');
-  stepName.textContent = sectionNames[active];
-  stepNumber.textContent = (active + 1) + ' / ' + sections.length;
-  progress.value = active + 1;
-}
-
-controls.hidden = false;
-window.addEventListener('scroll', updateSection, { passive: true });
-window.addEventListener('resize', updateSection);
-updateSection();
-
 const dialog = document.querySelector('#case-dialog');
 const caseContent = document.querySelector('#case-content');
 const caseLibrary = document.querySelector('#case-library');
@@ -76,7 +36,6 @@ if (typeof dialog.showModal === 'function') {
   caseLibrary.hidden = true;
   viewCount.parentElement.hidden = false;
   showViewed();
-  updateSection();
 
   caseLinks.forEach(link => {
     link.addEventListener('click', event => {
