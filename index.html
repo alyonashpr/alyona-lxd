@@ -14,13 +14,23 @@
     <img class="botanical-branch" src="assets/botanical-branch.png" alt="" aria-hidden="true">
     <section id="about" class="hero section shell" aria-labelledby="intro-title">
       <div class="portrait">
-        <svg viewBox="0 0 400 428" width="400" height="428" role="img" aria-label="Alena Khilal-Shpiro">
+        <svg viewBox="0 0 400 428" width="400" height="428" overflow="visible" role="img" aria-label="Alena Khilal-Shpiro">
           <defs>
+            <path id="portrait-shape" d="M .53 .025 C .65 -.025 .75 .04 .79 .15 C .83 .26 .85 .32 .93 .41 C 1.02 .51 1.02 .6 .92 .7 C .85 .77 .85 .86 .78 .93 C .69 1.02 .52 1.01 .4 .94 C .31 .89 .28 .82 .18 .78 C .04 .73 .003 .67 .02 .55 C .04 .44 -.009 .36 .032 .27 C .073 .18 .17 .15 .28 .13 C .38 .11 .45 .053 .53 .025 Z"/>
             <clipPath id="portrait-blob" clipPathUnits="userSpaceOnUse">
-              <path transform="scale(400 428)" d="M .53 .025 C .65 -.025 .75 .04 .79 .15 C .83 .26 .85 .32 .93 .41 C 1.02 .51 1.02 .6 .92 .7 C .85 .77 .85 .86 .78 .93 C .69 1.02 .52 1.01 .4 .94 C .31 .89 .28 .82 .18 .78 C .04 .73 .003 .67 .02 .55 C .04 .44 -.009 .36 .032 .27 C .073 .18 .17 .15 .28 .13 C .38 .11 .45 .053 .53 .025 Z"/>
+              <use href="#portrait-shape" transform="scale(400 428)"/>
             </clipPath>
+            <linearGradient id="portrait-glass" x2="72%" y2="100%">
+              <stop stop-color="#fff" stop-opacity=".9"/>
+              <stop offset=".46" stop-color="#f8fbef" stop-opacity=".5"/>
+              <stop offset="1" stop-color="#fff" stop-opacity=".78"/>
+            </linearGradient>
           </defs>
           <image href="assets/alena-portrait.jpg" y="-37" width="400" height="527" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-blob)"/>
+          <use href="#portrait-shape" transform="scale(400 428)" fill="none"
+            stroke="#79856d" stroke-opacity=".18" stroke-width="6" vector-effect="non-scaling-stroke"/>
+          <use href="#portrait-shape" transform="scale(400 428)" fill="none"
+            stroke="url(#portrait-glass)" stroke-width="4" vector-effect="non-scaling-stroke"/>
         </svg>
       </div>
       <div class="intro">
