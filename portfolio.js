@@ -17,6 +17,9 @@ function updateSection() {
   const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
   if (atEnd) active = sections.length - 1;
 
+  if (controls.parentElement === sections[active]) return;
+  sections[active].append(controls);
+
   if (active > 0) {
     previous.href = '#' + sections[active - 1].id;
     previous.removeAttribute('aria-disabled');
