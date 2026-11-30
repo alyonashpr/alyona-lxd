@@ -63,11 +63,6 @@ function markViewed(link) {
   if (!link) return;
   viewed.add(link.hash);
   showViewed();
-  try {
-    sessionStorage.setItem('portfolio-viewed', JSON.stringify([...viewed]));
-  } catch {
-    // The current page keeps its viewed state without storage.
-  }
 }
 
 function showViewed() {
@@ -78,17 +73,6 @@ function showViewed() {
 }
 
 if (typeof dialog.showModal === 'function') {
-  try {
-    const saved = JSON.parse(sessionStorage.getItem('portfolio-viewed') || '[]');
-    if (Array.isArray(saved)) {
-      caseLinks.forEach(link => {
-        if (saved.includes(link.hash)) viewed.add(link.hash);
-      });
-    }
-  } catch {
-    // Browsing still works when storage is unavailable.
-  }
-
   caseLibrary.hidden = true;
   viewCount.parentElement.hidden = false;
   showViewed();
