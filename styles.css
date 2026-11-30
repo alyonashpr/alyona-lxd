@@ -214,6 +214,7 @@ dialog {
   font-size: .8rem;
   font-weight: 700;
 }
+.case-neighbor:disabled { visibility: hidden; }
 #case-next { align-items: flex-end; text-align: right; }
 .case-neighbor:hover, .case-neighbor:focus-visible { background: #4d61450d; color: var(--ink); }
 .case-neighbor span[aria-hidden] { font-size: 1.35rem; line-height: 1; }

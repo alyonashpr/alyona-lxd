@@ -53,11 +53,12 @@ let openedBy;
 let currentCase;
 
 function neighbor(offset) {
-  return caseLinks[(caseLinks.indexOf(currentCase) + offset + caseLinks.length) % caseLinks.length];
+  return caseLinks[caseLinks.indexOf(currentCase) + offset];
 }
 
 function describeNeighbor(button, link, direction) {
-  const title = link.closest('.project').querySelector('h3').textContent;
+  button.disabled = !link;
+  const title = link?.textContent.trim() || '';
   button.querySelector('.neighbor-title').textContent = title;
   button.setAttribute('aria-label', direction + ': ' + title);
 }
@@ -106,8 +107,15 @@ if (typeof dialog.showModal === 'function') {
   }
 
   function moveCase(offset) {
+    const target = neighbor(offset);
+    if (!target) return;
+
+    const focusedArrow = document.activeElement;
     markViewed(currentCase);
-    openCase(neighbor(offset));
+    openCase(target);
+    if ((focusedArrow === previousCase || focusedArrow === nextCase) && focusedArrow.disabled) {
+      (offset > 0 ? previousCase : nextCase).focus({ preventScroll: true });
+    }
   }
 
   previousCase.addEventListener('click', () => moveCase(-1));
