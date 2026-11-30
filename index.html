@@ -36,7 +36,10 @@
 </head>
 <body>
   <main>
-    <img class="botanical-branch" src="assets/botanical-branch.png" alt="" aria-hidden="true">
+    <picture aria-hidden="true">
+      <source srcset="assets/botanical-branch.webp" type="image/webp">
+      <img class="botanical-branch" src="assets/botanical-branch.png" alt="" decoding="async">
+    </picture>
     <section id="about" class="hero section shell" aria-labelledby="intro-title">
       <div class="portrait">
         <svg viewBox="-6 -6 412 440" width="412" height="440" role="img" aria-label="Alena Khilal-Shpiro">
