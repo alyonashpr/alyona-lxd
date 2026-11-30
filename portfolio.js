@@ -6,6 +6,7 @@ const next = document.querySelector('#next-section');
 const progress = document.querySelector('#section-progress');
 const stepName = document.querySelector('#step-name');
 const stepNumber = document.querySelector('#step-number');
+const resumeHeading = document.querySelector('#resume-title');
 
 function updateSection() {
   const readingLine = 55;
@@ -15,7 +16,8 @@ function updateSection() {
   });
 
   const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-  if (atEnd) active = sections.length - 1;
+  const resumeVisible = resumeHeading.getBoundingClientRect().top < window.innerHeight;
+  if (resumeVisible || atEnd) active = sections.length - 1;
 
   if (active > 0) {
     previous.href = '#' + sections[active - 1].id;
