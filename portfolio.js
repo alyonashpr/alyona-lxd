@@ -13,7 +13,8 @@ function updateSection() {
   const readingLine = 55;
   let index = 0;
   sections.forEach((section, sectionIndex) => {
-    if (section.getBoundingClientRect().top <= readingLine) index = sectionIndex;
+    const sectionThreshold = section.id === 'projects' ? window.innerHeight / 2 : readingLine;
+    if (section.getBoundingClientRect().top <= sectionThreshold) index = sectionIndex;
   });
 
   const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
