@@ -12,7 +12,20 @@
 <body>
   <main>
     <section id="about" class="hero section shell" aria-labelledby="intro-title">
-      <div class="portrait"><span>Portrait</span></div>
+      <div class="portrait">
+        <svg class="portrait-filter" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <filter id="portrait-outline" x="-20%" y="-20%" width="140%" height="140%">
+              <feMorphology in="SourceAlpha" operator="dilate" radius="9" result="expanded"/>
+              <feGaussianBlur in="expanded" stdDeviation="1.6" result="edge"/>
+              <feFlood flood-color="#a8b69b"/>
+              <feComposite in2="edge" operator="in"/>
+              <feComposite in="SourceGraphic" operator="over"/>
+            </filter>
+          </defs>
+        </svg>
+        <img src="assets/alena-portrait.png" alt="Alena Khilal-Shpiro" width="931" height="1050">
+      </div>
       <div class="intro">
         <p class="eyebrow">Alena Khilal-Shpiro</p>
         <h1 id="intro-title">Learning Experience Designer<span class="accent">.</span></h1>
