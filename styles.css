@@ -255,7 +255,8 @@ main { position: relative; isolation: isolate; }
   position: absolute;
   z-index: -1;
   top: 0;
-  right: 0;
+  left: 0;
+  transform: scaleX(-1);
   width: clamp(140px, 34vw, 560px);
   height: 100%;
   object-fit: fill;
@@ -281,8 +282,8 @@ main { position: relative; isolation: isolate; }
   main { overflow-x: clip; }
   .botanical-branch {
     top: 400px;
-    left: 22vw;
-    right: auto;
+    left: auto;
+    right: 22vw;
     width: 116vw;
     height: auto;
     opacity: .14;
