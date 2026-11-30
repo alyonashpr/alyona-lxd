@@ -248,3 +248,54 @@ dialog {
 .project .category + h3 { margin-top: 13px; }
 
 main > .section { padding-bottom: max(110px, env(safe-area-inset-bottom)); }
+
+main { position: relative; isolation: isolate; }
+.botanical-collage {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.botanical-collage img { position: absolute; mix-blend-mode: multiply; }
+.collage-branch {
+  top: 0;
+  right: max(-115px, -10vw);
+  width: clamp(180px, 35vw, 540px);
+  height: 100%;
+  opacity: .18;
+}
+.collage-leaves {
+  top: 3%;
+  right: clamp(12px, 10vw, 160px);
+  width: clamp(115px, 22vw, 330px);
+  opacity: .16;
+  transform: rotate(-16deg);
+}
+.collage-canopy {
+  right: max(-45px, -4vw);
+  top: 61%;
+  width: clamp(125px, 27vw, 420px);
+  opacity: .17;
+  transform: rotate(-7deg);
+}
+.learning-quote {
+  max-width: 38rem;
+  margin: clamp(36px, 7vw, 84px) 0 0;
+  padding-inline-start: 18px;
+  border-inline-start: 2px solid #9da789;
+}
+.learning-quote blockquote {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: clamp(1.15rem, 2.1vw, 1.65rem);
+  line-height: 1.38;
+}
+.learning-quote figcaption { color: var(--muted); font-size: .83rem; line-height: 1.5; }
+.learning-quote a { text-underline-offset: 3px; }
+@media (max-width: 700px) {
+  .collage-branch { right: -85px; opacity: .11; }
+  .collage-leaves { right: -12px; opacity: .12; }
+  .collage-canopy { opacity: .12; }
+}
