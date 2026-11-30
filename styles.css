@@ -72,11 +72,10 @@ h2 { font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1; font-weight: 900; le
 .experience li > span { white-space: nowrap; font-size: .86rem; }
 .contact { display: flex; gap: 16px; align-items: flex-start; padding-top: 15px; }
 .contact a { text-underline-offset: 4px; }
-.section { position: relative; }
 .section-controls {
-  position: absolute;
-  bottom: 16px;
-  right: 0;
+  position: fixed;
+  bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  right: max(16px, calc((100vw - 1120px) / 2));
   z-index: 3;
   display: flex;
   align-items: center;
