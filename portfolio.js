@@ -1,6 +1,7 @@
 const sections = [...document.querySelectorAll('main > .section')];
 const sectionNames = ['About', 'Projects', 'Resume'];
 const controls = document.querySelector('#section-controls');
+const workLink = controls.querySelector('.work-link');
 const previous = document.querySelector('#previous-section');
 const next = document.querySelector('#next-section');
 const progress = document.querySelector('#section-progress');
@@ -19,6 +20,7 @@ function updateSection() {
   if (atEnd) index = sections.length - 1;
   if (active === index) return;
   active = index;
+  workLink.hidden = sections[active].id !== 'about';
 
   if (active > 0) {
     previous.href = '#' + sections[active - 1].id;

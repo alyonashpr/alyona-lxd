@@ -142,14 +142,17 @@ dialog::backdrop { background: #292b234a; }
 .skills li + li { margin-top: 7px; }
 .skills li::marker { color: var(--accent); }
 .work-link {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
   min-height: 44px;
-  margin-top: 12px;
   color: var(--accent);
-  font-weight: 900;
+  font-size: .9rem;
+  font-weight: 700;
   text-decoration: none;
+  white-space: nowrap;
 }
 .work-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
