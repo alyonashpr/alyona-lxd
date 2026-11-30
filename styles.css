@@ -124,14 +124,16 @@ dialog::backdrop { background: #28282065; }
   position: relative;
   width: 100%;
   max-width: 415px;
-  padding: 10px;
 }
-.portrait-filter { position: absolute; }
+.portrait-clip { position: absolute; }
 .portrait img {
   display: block;
   width: 100%;
   height: auto;
-  filter: url(#portrait-outline);
+  aspect-ratio: 1 / 1.07;
+  object-fit: cover;
+  object-position: center 37%;
+  clip-path: url(#portrait-blob);
 }
 .skills { margin: 22px 0 0; padding-left: 20px; line-height: 1.5; }
 .skills li + li { margin-top: 7px; }
